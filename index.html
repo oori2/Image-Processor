@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Image Processor</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Link to your custom stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-900 text-gray-100 flex items-center justify-center min-h-screen p-4">
+
+    <main class="w-full max-w-6xl bg-gray-800 rounded-lg shadow-2xl p-6 md:p-8 flex flex-col md:flex-row gap-6 md:gap-8">
+
+        <!-- ===== Controls Panel ===== -->
+        <div class="w-full md:w-1/3 lg:w-1/4 flex-shrink-0">
+            <h1 class="text-2xl font-bold text-white mb-6">Image Processor</h1>
+
+            <!-- File Upload -->
+            <div class="file-input-wrapper w-full bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-700 transition duration-200 cursor-pointer mb-6">
+                <span class="btn-file">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                    Upload Image
+                </span>
+                <input type="file" id="fileInput" accept="image/*">
+            </div>
+
+            <!-- Controls - Hidden by default -->
+            <div id="controlsWrapper" class="space-y-6 hidden">
+                
+                <!-- Filter Buttons -->
+                <div>
+                    <h2 class="text-lg font-semibold mb-3">Filters</h2>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button data-filter="grayscale" class="filter-btn bg-gray-700 hover:bg-gray-600 text-white py-2 px-3 rounded-md transition duration-150">Grayscale</button>
+                        <button data-filter="sepia" class="filter-btn bg-gray-700 hover:bg-gray-600 text-white py-2 px-3 rounded-md transition duration-150">Sepia</button>
+                        <button data-filter="invert" class="filter-btn bg-gray-700 hover:bg-gray-600 text-white py-2 px-3 rounded-md transition duration-150">Invert</button>
+                        <button data-filter="saturate" data-value="200" class="filter-btn bg-gray-700 hover:bg-gray-600 text-white py-2 px-3 rounded-md transition duration-150">Vibrant</button>
+                    </div>
+                </div>
+
+                <!-- Adjustment Sliders -->
+                <div>
+                    <h2 class="text-lg font-semibold mb-3">Adjustments</h2>
+                    <div class="space-y-4">
+                        <!-- Brightness -->
+                        <div class="slider-group">
+                            <label for="brightness" class="flex justify-between text-sm mb-1">
+                                <span>Brightness</span>
+                                <span id="brightnessValue">100%</span>
+                            </label>
+                            <input type="range" id="brightness" class="slider" data-filter="brightness" min="0" max="200" value="100">
+                        </div>
+                        <!-- Contrast -->
+                        <div class="slider-group">
+                            <label for="contrast" class="flex justify-between text-sm mb-1">
+                                <span>Contrast</span>
+                                <span id="contrastValue">100%</span>
+                            </label>
+                            <input type="range" id="contrast" class="slider" data-filter="contrast" min="0" max="200" value="100">
+                        </div>
+                        <!-- Saturation -->
+                        <div class="slider-group">
+                            <label for="saturate" class="flex justify-between text-sm mb-1">
+                                <span>Saturation</span>
+                                <span id="saturateValue">100%</span>
+                            </label>
+                            <input type="range" id="saturate" class="slider" data-filter="saturate" min="0" max="200" value="100">
+                        </div>
+                        <!-- Blur -->
+                        <div class="slider-group">
+                            <label for="blur" class="flex justify-between text-sm mb-1">
+                                <span>Blur</span>
+                                <span id="blurValue">0px</span>
+                            </label>
+                            <input type="range" id="blur" class="slider" data-filter="blur" min="0" max="10" value="0" step="0.1">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex gap-3 pt-4">
+                    <button id="resetButton" class="flex-1 bg-gray-600 hover:bg-gray-500 text-white font-semibold py-2 px-4 rounded-lg transition duration-200 flex items-center justify-center gap-2">
+                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v6h6"></path><path d="M21 12A9 9 0 0 0 6 5.3L3 8"></path><path d="M21 22v-6h-6"></path><path d="M3 12a9 9 0 0 0 15 6.7l3-2.7"></path></svg>
+                        Reset
+                    </button>
+                    <button id="downloadButton" class="flex-1 bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-200 flex items-center justify-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Download
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ===== Canvas Display Area ===== -->
+        <div id="canvasContainer" class="flex-grow bg-gray-900 rounded-lg flex items-center justify-center min-h-[300px] md:min-h-[500px] p-4 relative">
+            <p id="placeholderText" class="text-gray-500">Upload an image to start processing</p>
+            <canvas id="canvas" class="max-w-full max-h-full rounded-md shadow-lg"></canvas>
+        </div>
+
+    </main>
+
+    <!-- Link to your JavaScript file -->
+    <script src="script.js" defer></script>
+</body>
+</html>
+
